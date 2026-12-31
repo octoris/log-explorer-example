@@ -3,7 +3,7 @@
 Search and export large web server logs. It is made with [Octoris](https://octoris.dusty.codes), to see how it does with a lot of data.
 
 > [!NOTE]
-> This is still being built. For now you can import and search logs, exporting them comes next
+> This is still being built. You can import, search and export logs, a live benchmark comes next
 
 ## Running it
 
@@ -49,3 +49,27 @@ curl "http://localhost:3000/api/requests?status=5xx&path=/search"
 You get 50 requests at a time. Use the `next` from the answer as `before` to get the ones after that.
 
 A search goes through the database in small groups. That takes a little longer than one large query, but other visitors don't have to wait for it.
+
+## Exporting
+
+The link above the results downloads everything you searched for as a CSV file, not only the page you see. There are two versions that give the same file:
+
+| Path | How it works |
+|---|---|
+| `/exports/stream` | Sends every group of rows as soon as it has them |
+| `/exports/memory` | Loads everything first, and then sends it. It is only here to compare with |
+
+```sh
+curl -o errors.csv "http://localhost:3000/exports/stream?status=5xx"
+```
+
+This is what a million rows (152 MB) cost on my computer:
+
+| | Memory | Stream |
+|---|---|---|
+| Whole file | 4.8 seconds | 3.5 seconds |
+| Until it starts | 4.5 seconds | 0.02 seconds |
+| Most memory used by the server | 1,955 MB | 238 MB |
+| Longest that everyone else had to wait | 4.5 seconds | 0.04 seconds |
+
+People can put anything in a log, also a formula for a spreadsheet. Those get a `'` in front of them, so they are shown as text.

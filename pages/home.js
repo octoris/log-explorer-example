@@ -9,13 +9,13 @@ function showTime (at) {
 }
 
 /**
- * Makes the link to the next page, with the same filters
- * @sig nextLink : (Object, String) -> String
+ * Makes a link that keeps the filters, except for the ones that change
+ * @sig linkTo : (String, Object, Object) -> String
  */
-function nextLink (text, next) {
-  const filled = Object.entries({ ...text, before: next }).filter(([, value]) => value !== '')
+function linkTo (path, text, changes) {
+  const filled = Object.entries({ ...text, ...changes }).filter(([, value]) => value !== '')
 
-  return `/?${new URLSearchParams(filled)}`
+  return `${path}?${new URLSearchParams(filled)}`
 }
 
 function importForm () {
@@ -67,8 +67,9 @@ function results ({ text, problem, requests, next }) {
 
   return requests.length === 0
     ? html`<p>Nothing found.</p>`
-    : html`${requestTable(requests)}
-    ${next && html`<p><a href="${nextLink(text, next)}">Older requests</a></p>`}`
+    : html`<p><a href="${linkTo('/exports/stream', text, { before: '' })}">Download all of these as CSV</a></p>
+    ${requestTable(requests)}
+    ${next && html`<p><a href="${linkTo('/', text, { before: next })}">Older requests</a></p>`}`
 }
 
 /**

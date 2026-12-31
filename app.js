@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { GET, router, serveStatic, withSameOrigin } from 'octoris'
+import { exportRoutes } from './exports/routes.js'
 import { logRoutes } from './logs/routes.js'
 import { requestRoutes } from './requests/routes.js'
 
@@ -13,6 +14,7 @@ export function makeApp (db) {
   return withSameOrigin({}, router([
     GET('/public/*', serveStatic({ root: publicFolder })),
     logRoutes(db),
-    requestRoutes(db)
+    requestRoutes(db),
+    exportRoutes(db)
   ]))
 }
