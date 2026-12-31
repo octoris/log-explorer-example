@@ -1,5 +1,10 @@
-import { GET, html, router, send } from 'octoris'
+import path from 'node:path'
+import { GET, router, send, serveStatic, withSameOrigin } from 'octoris'
+import { logRoutes } from './logs/routes.js'
+import { homePage } from './pages/home.js'
 import { countRequests } from './requests/requests.js'
+
+const publicFolder = path.join(import.meta.dirname, 'public')
 
 /**
  * Makes the app for a database, so that tests can bring their own
@@ -7,21 +12,12 @@ import { countRequests } from './requests/requests.js'
  */
 export function makeApp (db) {
   function home () {
-    return send(200, html`<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <title>Log explorer</title>
-  </head>
-  <body>
-    <h1>Log explorer</h1>
-    <p>There are ${countRequests(db).toLocaleString('en')} requests in the database.</p>
-  </body>
-</html>
-`)
+    return send(200, homePage({ total: countRequests(db) }))
   }
 
-  return router([
-    GET('/', home)
-  ])
+  return withSameOrigin({}, router([
+    GET('/', home),
+    GET('/public/*', serveStatic({ root: publicFolder })),
+    logRoutes(db)
+  ]))
 }
