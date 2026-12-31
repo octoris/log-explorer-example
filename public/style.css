@@ -9,3 +9,35 @@ body {
   margin: 2rem auto;
   padding: 0 1rem;
 }
+
+.search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: end;
+  margin: 1.5rem 0;
+}
+
+.search label {
+  display: grid;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.25rem 0.5rem;
+  border-bottom: 1px solid color-mix(in srgb, currentcolor 20%, transparent);
+  text-align: left;
+}
+
+.path {
+  overflow-wrap: anywhere;
+}
+
+.number {
+  text-align: right;
+}

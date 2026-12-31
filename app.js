@@ -1,8 +1,7 @@
 import path from 'node:path'
-import { GET, router, send, serveStatic, withSameOrigin } from 'octoris'
+import { GET, router, serveStatic, withSameOrigin } from 'octoris'
 import { logRoutes } from './logs/routes.js'
-import { homePage } from './pages/home.js'
-import { countRequests } from './requests/requests.js'
+import { requestRoutes } from './requests/routes.js'
 
 const publicFolder = path.join(import.meta.dirname, 'public')
 
@@ -11,13 +10,9 @@ const publicFolder = path.join(import.meta.dirname, 'public')
  * @sig makeApp : Database -> Handler
  */
 export function makeApp (db) {
-  function home () {
-    return send(200, homePage({ total: countRequests(db) }))
-  }
-
   return withSameOrigin({}, router([
-    GET('/', home),
     GET('/public/*', serveStatic({ root: publicFolder })),
-    logRoutes(db)
+    logRoutes(db),
+    requestRoutes(db)
   ]))
 }

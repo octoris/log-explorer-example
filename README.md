@@ -3,7 +3,7 @@
 Search and export large web server logs. It is made with [Octoris](https://octoris.dusty.codes), to see how it does with a lot of data.
 
 > [!NOTE]
-> This is still being built. For now you can import logs, searching and exporting them comes next
+> This is still being built. For now you can import and search logs, exporting them comes next
 
 ## Running it
 
@@ -35,3 +35,17 @@ curl -T data/access-1000000.log http://localhost:3000/logs
 It reads the "combined" and "common" formats, which nginx and Apache use. Lines in another format are skipped, and it shows how many there were.
 
 The file goes into the database piece by piece, so it can be larger than your memory. When an import stops halfway, everything before that is kept. Importing the same file twice adds its requests twice, delete `data/logs.db` to start over.
+
+## Searching
+
+The home page searches by status, path, address and time. A status can also be a group, like `4xx` for everything from 400 to 499.
+
+The same search gives JSON on `/api/requests`:
+
+```sh
+curl "http://localhost:3000/api/requests?status=5xx&path=/search"
+```
+
+You get 50 requests at a time. Use the `next` from the answer as `before` to get the ones after that.
+
+A search goes through the database in small groups. That takes a little longer than one large query, but other visitors don't have to wait for it.
