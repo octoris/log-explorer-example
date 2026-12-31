@@ -3,7 +3,7 @@
 Search and export large web server logs. It is made with [Octoris](https://octoris.dusty.codes), to see how it does with a lot of data.
 
 > [!NOTE]
-> This is still being built. You can import, search and export logs, a live benchmark comes next
+> This is still being built. You can import, search and export logs, and see what an export costs. More versions of the export come next
 
 ## Running it
 
@@ -73,3 +73,13 @@ This is what a million rows (152 MB) cost on my computer:
 | Longest that everyone else had to wait | 4.5 seconds | 0.04 seconds |
 
 People can put anything in a log, also a formula for a spreadsheet. Those get a `'` in front of them, so they are shown as text.
+
+## Benchmark
+
+Open `/benchmark` and press Run. It downloads everything once with each version of the export, and shows what that does to the server while it happens:
+
+- **Memory** that is really in use. Node.js holds on to more than that, so your system shows a higher number
+- **Longest block**, how long the server could not do anything else
+- **Slowest page**, how long someone else had to wait for the home page
+
+When the database is empty, the page has a button that adds a million fake requests.

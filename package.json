@@ -5,7 +5,7 @@
   "description": "Search and export large web server logs, made with Octoris",
   "type": "module",
   "scripts": {
-    "start": "node index.js",
+    "start": "node --expose-gc index.js",
     "make-logs": "node scripts/make-logs.js",
     "test": "node --test \"tests/**/*.spec.js\"",
     "lint": "eslint .",

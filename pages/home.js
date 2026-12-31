@@ -1,4 +1,5 @@
 import { html } from 'octoris'
+import { layout } from './layout.js'
 
 /**
  * Writes a time like 2026-12-31 23:59:59
@@ -77,22 +78,13 @@ function results ({ text, problem, requests, next }) {
  * @sig homePage : { total : Number, text : Object, problem : String | undefined, requests : LoggedRequest[], next : String | undefined } -> Html
  */
 export function homePage ({ total, text, problem, requests, next }) {
-  return html`<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Log explorer</title>
-    <link rel="stylesheet" href="/public/style.css">
-    <script type="module" src="/public/import.js"></script>
-  </head>
-  <body>
-    <h1>Log explorer</h1>
+  return layout({
+    title: 'Log explorer',
+    script: 'import.js',
+    content: html`<h1>Log explorer</h1>
     <p>There are ${total.toLocaleString('en')} requests in the database.</p>
     ${importForm()}
     ${searchForm(text)}
-    ${results({ text, problem, requests, next })}
-  </body>
-</html>
-`
+    ${results({ text, problem, requests, next })}`
+  })
 }

@@ -9,11 +9,14 @@ const folder = path.join(import.meta.dirname, 'data')
 mkdirSync(folder, { recursive: true })
 
 const db = openDatabase(path.join(folder, 'logs.db'))
-const { url, close } = await listen({ port: Number(process.env.PORT ?? 3000) }, makeApp(db))
+const stopping = new AbortController()
+const app = makeApp(db, { signal: stopping.signal })
+const { url, close } = await listen({ port: Number(process.env.PORT ?? 3000) }, app)
 
 console.log(`Log explorer is running on ${url}`)
 
 async function stop () {
+  stopping.abort()
   await close()
   db.close()
 }
