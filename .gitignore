@@ -1,0 +1,4 @@
+node_modules/
+
+# The database and the logs made by npm run make-logs
+data/
