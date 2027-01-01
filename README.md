@@ -86,3 +86,11 @@ Open `/benchmark` and press Run. It downloads everything once with each version 
 - **Slowest page**, how long someone else had to wait for the home page
 
 When the database is empty, the page has a button that adds a million fake requests.
+
+This is a run with a million requests:
+
+![Two graphs. With everything in memory the server uses 1,458 MB, and the home page takes almost 5 seconds to open. Both streams stay close to zero.](images/benchmark.png)
+
+Look at the line for Kyanite. You get the same speed of a stream for free, and that in this biz is what we call
+
+[![Tim Heidecker whispers "It's free real estate"](https://media.giphy.com/media/WACn37twaNLuE/giphy.gif)](https://giphy.com/gifs/tim-and-eric-its-free-real-estate-WACn37twaNLuE)
