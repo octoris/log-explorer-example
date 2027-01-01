@@ -91,6 +91,6 @@ This is a run with a million requests:
 
 ![Two graphs. With everything in memory the server uses 1,458 MB, and the home page takes almost 5 seconds to open. Both streams stay close to zero.](images/benchmark.png)
 
-Look at the line for Kyanite. You get the same speed of a stream for free, and that in this biz is what we call
+Look at the line for Kyanite. You get the same speed of a stream for free with the full reusability of transducer functions, and that in this biz is what we call
 
 [![Tim Heidecker whispers "It's free real estate"](https://static2.klipy.com/ii/39f2394ae36df6e199be9eb7c9fa1012/9a/d8/2XkMcv42.gif)](https://klipy.com/gifs/real-estate-its-free-real-estate)
