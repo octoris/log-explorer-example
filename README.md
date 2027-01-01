@@ -4,22 +4,14 @@ Search and export large web server logs. It is made with [Octoris](https://octor
 
 ## Running it
 
-The quickest way is in your browser, on a computer from GitHub:
-
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/octoris/log-explorer-example?quickstart=1)
-
-It starts in about a minute, and uses the free hours of your own GitHub account. When the app opens in a new tab, go to "Benchmark", add the fake requests and press Run. Your browser may block that tab as a popup. Allow it, or open the app from "Ports".
-
-Everything you download there goes over the internet, so the times say more about your connection. The memory and the longest block are still from the server. It uses 250,000 requests instead of a million, to keep the downloads small.
-
-Delete the codespace [on GitHub](https://github.com/codespaces) when you are done with it.
-
-To run it on your own computer, you need Node.js 24 or newer:
+You need Node.js 24 or newer:
 
 ```sh
 npm install
 npm start
 ```
+
+Then open http://localhost:3000. To see what it can do right away, go to "Benchmark", add the fake requests and press Run.
 
 ## Making logs
 
@@ -101,3 +93,18 @@ This is a run with a million requests:
 Look at the line for Kyanite. You get the same speed of a stream for free with the full reusability of transducer functions, and that in this biz is what we call
 
 [![Tim Heidecker whispers "It's free real estate"](https://static2.klipy.com/ii/39f2394ae36df6e199be9eb7c9fa1012/9a/d8/2XkMcv42.gif)](https://klipy.com/gifs/real-estate-its-free-real-estate)
+
+## Trying it without installing anything
+
+You can also run it in your browser, on a computer from GitHub:
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/octoris/log-explorer-example?quickstart=1)
+
+This uses the free hours of your own GitHub account, and takes a while to start:
+
+1. Create the codespace, and say that you trust the folder when it asks
+2. Wait until the app opens in a new tab. Your browser may block that as a popup, so allow it or open the app from "Ports"
+3. Go to "Benchmark", add the fake requests and press Run
+4. Delete the codespace [on GitHub](https://github.com/codespaces) when you are done with it
+
+Everything you download there goes over the internet, so the times say more about your connection. The memory and the longest block are still from the server. It uses 250,000 requests instead of a million, to keep the downloads small.
