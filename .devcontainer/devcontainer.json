@@ -1,11 +1,12 @@
 {
   "name": "Log explorer",
-  "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
+  // Much smaller than the usual images for codespaces, so it starts sooner
+  "image": "node:24-slim",
   "containerEnv": {
     // Every download goes over the internet here, so a million would mostly measure your connection
     "FAKE_REQUESTS": "250000"
   },
-  "postCreateCommand": "npm ci",
+  "postCreateCommand": "npm ci --omit=dev",
   "postAttachCommand": "npm start",
   "forwardPorts": [3000],
   "portsAttributes": {

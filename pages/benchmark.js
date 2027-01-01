@@ -68,6 +68,6 @@ export function benchmarkPage ({ total, fillCount, names, computer }) {
         ${names.map(resultRow)}
       </tbody>
     </table>
-    <p class="note">${computer}. The browser runs on the same computer, so it takes some of the time as well.</p>`
+    <p class="note">${computer}. When your browser runs on the same computer, it takes some of the time as well.</p>`
   })
 }
