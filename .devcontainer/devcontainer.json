@@ -1,7 +1,6 @@
 {
   "name": "Log explorer",
-  // Much smaller than the usual images for codespaces, so it starts sooner
-  "image": "node:24-slim",
+  "build": { "dockerfile": "Dockerfile" },
   "containerEnv": {
     // Every download goes over the internet here, so a million would mostly measure your connection
     "FAKE_REQUESTS": "250000"

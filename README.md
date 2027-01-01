@@ -8,7 +8,7 @@ The quickest way is in your browser, on a computer from GitHub:
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/octoris/log-explorer-example?quickstart=1)
 
-It takes a minute or two to start, and uses the free hours of your own GitHub account. When the app opens in a new tab, go to "Benchmark", add the fake requests and press Run. If no tab opens, you can find the app under "Ports".
+It starts in about a minute, and uses the free hours of your own GitHub account. When the app opens in a new tab, go to "Benchmark", add the fake requests and press Run. Your browser may block that tab as a popup. Allow it, or open the app from "Ports".
 
 Everything you download there goes over the internet, so the times say more about your connection. The memory and the longest block are still from the server. It uses 250,000 requests instead of a million, to keep the downloads small.
 
