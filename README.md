@@ -2,6 +2,10 @@
 
 Search and export large web server logs. It is made with [Octoris](https://octoris.dusty.codes), to see how it does with a lot of data. One of the exports uses [Kyanite](https://kyanite.dusty.codes).
 
+![A recording of the benchmark. The first export loads a million requests into memory, and the server doesn't answer for almost 5 seconds. Then the same file is streamed twice, and the server keeps answering within 10 ms.](images/benchmark.gif)
+
+This exports a million requests in three ways, in real time. The first one loads everything into memory, and nobody else gets an answer for almost 5 seconds. The other two stream it, and nobody notices a thing.
+
 ## Running it
 
 You need Node.js 24 or newer:

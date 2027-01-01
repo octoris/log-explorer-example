@@ -161,3 +161,8 @@ figure text {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+
+/* Keeps the charts in place when the first message shows up */
+#status {
+  min-height: 1.5em;
+}
