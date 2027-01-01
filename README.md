@@ -2,9 +2,6 @@
 
 Search and export large web server logs. It is made with [Octoris](https://octoris.dusty.codes), to see how it does with a lot of data. One of the exports uses [Kyanite](https://kyanite.dusty.codes).
 
-> [!NOTE]
-> This is still being built. You can import, search and export logs, and see what an export costs
-
 ## Running it
 
 You need Node.js 24 or newer:
