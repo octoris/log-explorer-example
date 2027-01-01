@@ -15,7 +15,7 @@ test('the page offers to add requests when there are none', async () => {
   const filled = await app({ method: 'GET', path: '/benchmark' })
 
   assert.match(filled.body, /Downloads all 2,500 requests/)
-  assert.match(filled.body, /data-version="memory"[^]*data-version="stream"/)
+  assert.match(filled.body, /data-version="memory"[^]*data-version="stream"[^]*data-version="kyanite"/)
 })
 
 test('POST /benchmark/fill adds the requests only once', async () => {

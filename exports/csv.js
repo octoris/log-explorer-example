@@ -21,13 +21,19 @@ function toCell (value) {
 }
 
 /**
+ * Writes one request as a line of a csv file
+ * @sig toLine : LoggedRequest -> String
+ */
+export function toLine (request) {
+  return columns
+    .map(name => toCell(name === 'at' ? new Date(request.at).toISOString() : request[name]))
+    .join(',') + '\n'
+}
+
+/**
  * Writes requests as lines of a csv file
  * @sig toLines : LoggedRequest[] -> String
  */
 export function toLines (requests) {
-  return requests
-    .map(request => columns
-      .map(name => toCell(name === 'at' ? new Date(request.at).toISOString() : request[name]))
-      .join(',') + '\n')
-    .join('')
+  return requests.map(toLine).join('')
 }

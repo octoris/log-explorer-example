@@ -17,6 +17,7 @@
     "node": ">=24"
   },
   "dependencies": {
+    "kyanite": "4.1.0",
     "octoris": "0.6.1"
   },
   "devDependencies": {

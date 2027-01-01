@@ -36,6 +36,7 @@ test('every export gives the same file', async () => {
     assert.equal(memory.status, 200)
     assert.match(memory.headers['content-type'], /text\/csv/)
     assert.deepEqual(stream, memory, JSON.stringify(query))
+    assert.deepEqual(await download(app, 'kyanite', query), memory, JSON.stringify(query))
   }
 })
 
@@ -72,38 +73,40 @@ test('toLines() writes text that would break the file or a spreadsheet in a safe
   }
 })
 
-test('the stream stops reading when the user leaves', async t => {
-  const db = openDatabase(':memory:')
-  let reads = 0
+for (const version of ['stream', 'kyanite']) {
+  test(`the ${version} export stops reading when the user leaves`, async t => {
+    const db = openDatabase(':memory:')
+    let reads = 0
 
-  // Counts how many groups are read, there are 100 of them in here
-  const counting = {
-    prepare (sql) {
-      const statement = db.prepare(sql)
+    // Counts how many groups are read, there are 100 of them in here
+    const counting = {
+      prepare (sql) {
+        const statement = db.prepare(sql)
 
-      return {
-        get: values => statement.get(values),
-        all: values => {
-          reads++
+        return {
+          get: values => statement.get(values),
+          all: values => {
+            reads++
 
-          return statement.all(values)
+            return statement.all(values)
+          }
         }
       }
     }
-  }
 
-  addRequests(db, [...fakeRequests(100_000)])
+    addRequests(db, [...fakeRequests(100_000)])
 
-  const { url, close } = await listen({ port: 0 }, makeApp(counting))
+    const { url, close } = await listen({ port: 0 }, makeApp(counting))
 
-  t.after(close)
+    t.after(close)
 
-  const req = http.get(`${url}/exports/stream`)
+    const req = http.get(`${url}/exports/${version}`)
 
-  req.on('error', () => {})
-  await new Promise(resolve => req.on('response', res => res.once('data', resolve)))
-  req.destroy()
-  await setTimeout(200)
+    req.on('error', () => {})
+    await new Promise(resolve => req.on('response', res => res.once('data', resolve)))
+    req.destroy()
+    await setTimeout(200)
 
-  assert.ok(reads > 0 && reads < 75, `read ${reads} groups`)
-})
+    assert.ok(reads > 0 && reads < 75, `read ${reads} groups`)
+  })
+}

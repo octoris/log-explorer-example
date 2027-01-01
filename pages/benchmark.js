@@ -1,7 +1,7 @@
 import { html } from 'octoris'
 import { layout } from './layout.js'
 
-const labels = { memory: 'Everything in memory', stream: 'Stream' }
+const labels = { memory: 'Everything in memory', stream: 'Stream', kyanite: 'Stream with Kyanite' }
 
 function fillForm (fillCount) {
   return html`<p>There is nothing to export yet.</p>

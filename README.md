@@ -1,9 +1,9 @@
 # Log explorer
 
-Search and export large web server logs. It is made with [Octoris](https://octoris.dusty.codes), to see how it does with a lot of data.
+Search and export large web server logs. It is made with [Octoris](https://octoris.dusty.codes), to see how it does with a lot of data. One of the exports uses [Kyanite](https://kyanite.dusty.codes).
 
 > [!NOTE]
-> This is still being built. You can import, search and export logs, and see what an export costs. More versions of the export come next
+> This is still being built. You can import, search and export logs, and see what an export costs
 
 ## Running it
 
@@ -52,11 +52,12 @@ A search goes through the database in small groups. That takes a little longer t
 
 ## Exporting
 
-The link above the results downloads everything you searched for as a CSV file, not only the page you see. There are two versions that give the same file:
+The link above the results downloads everything you searched for as a CSV file, not only the page you see. There are three versions that give the same file:
 
 | Path | How it works |
 |---|---|
 | `/exports/stream` | Sends every group of rows as soon as it has them |
+| `/exports/kyanite` | Does the same as the stream, with reusable steps from Kyanite |
 | `/exports/memory` | Loads everything first, and then sends it. It is only here to compare with |
 
 ```sh
@@ -71,6 +72,8 @@ This is what a million rows (152 MB) cost on my computer:
 | Until it starts | 4.5 seconds | 0.02 seconds |
 | Most memory used by the server | 1,955 MB | 238 MB |
 | Longest that everyone else had to wait | 4.5 seconds | 0.04 seconds |
+
+The version with Kyanite costs about the same as the stream. Both send a whole group of rows at a time, which matters a lot: sending every row by itself took 15 seconds.
 
 People can put anything in a log, also a formula for a spreadsheet. Those get a `'` in front of them, so they are shown as text.
 

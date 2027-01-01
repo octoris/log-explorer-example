@@ -1,6 +1,7 @@
 import { Readable } from 'node:stream'
+import { into, map, through } from 'kyanite'
 import { findAll, findGroups } from '../requests/search.js'
-import { header, toLines } from './csv.js'
+import { header, toLine, toLines } from './csv.js'
 
 // Writing the lines takes longer than finding them, so these groups are smaller than for a search
 const groupSize = 1000
@@ -40,4 +41,28 @@ function fromStream (db, filters) {
   return Readable.from(writeGroups(db, filters))
 }
 
-export const versions = { memory: fromMemory, stream: fromStream }
+/**
+ * Turns groups of rows into pieces of the file, with steps from Kyanite
+ * Every group becomes one piece, because sending a million single lines takes much longer
+ * @sig toPieces : AsyncIterator LoggedRequest[] -> AsyncIterator String
+ */
+const toPieces = through([map(into('', [map(toLine)]))])
+
+/**
+ * Makes the same file as the stream, but out of steps that can be reused
+ * @sig writePieces : (Database, Filters) -> AsyncIterator String
+ */
+async function * writePieces (db, filters) {
+  yield header
+  yield * toPieces(findGroups(db, filters, { groupSize }))
+}
+
+/**
+ * Sends the pieces as soon as they are there, just like the stream
+ * @sig fromKyanite : Version
+ */
+function fromKyanite (db, filters) {
+  return Readable.from(writePieces(db, filters))
+}
+
+export const versions = { memory: fromMemory, stream: fromStream, kyanite: fromKyanite }
