@@ -4,7 +4,17 @@ Search and export large web server logs. It is made with [Octoris](https://octor
 
 ## Running it
 
-You need Node.js 24 or newer:
+The quickest way is in your browser, on a computer from GitHub:
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/octoris/log-explorer-example?quickstart=1)
+
+It takes a minute or two to start, and uses the free hours of your own GitHub account. When the app opens in a new tab, go to "Benchmark", add the fake requests and press Run. If no tab opens, you can find the app under "Ports".
+
+Everything you download there goes over the internet, so the times say more about your connection. The memory and the longest block are still from the server. It uses 250,000 requests instead of a million, to keep the downloads small.
+
+Delete the codespace [on GitHub](https://github.com/codespaces) when you are done with it.
+
+To run it on your own computer, you need Node.js 24 or newer:
 
 ```sh
 npm install

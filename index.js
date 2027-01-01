@@ -10,7 +10,8 @@ mkdirSync(folder, { recursive: true })
 
 const db = openDatabase(path.join(folder, 'logs.db'))
 const stopping = new AbortController()
-const app = makeApp(db, { signal: stopping.signal })
+const fillCount = Number(process.env.FAKE_REQUESTS ?? 1_000_000)
+const app = makeApp(db, { signal: stopping.signal, fillCount })
 const { url, close } = await listen({ port: Number(process.env.PORT ?? 3000) }, app)
 
 console.log(`Log explorer is running on ${url}`)
